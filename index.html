@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новая запись</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; padding: 20px; background: #121212; color: #fff; }
+        input, button { width: 100%; padding: 14px; margin: 8px 0; border-radius: 10px; border: none; font-size: 16px; box-sizing: border-box; }
+        input { background: #222; color: #fff; }
+        button { background: #25D366; color: #000; font-weight: bold; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <h2>Записать клиента</h2>
+    <input type="tel" id="phone" placeholder="Телефон (79991234567)">
+    <input type="text" id="date_time" placeholder="Дата и время (23 декабря в 19:00)">
+    <input type="text" id="master" placeholder="Имя мастера">
+    <input type="text" id="service" placeholder="Услуга (Мужская стрижка)">
+    <button onclick="sendBooking()">Отправить запись</button>
+    <p id="status"></p>
+
+    <script>
+        async function sendBooking() {
+            document.getElementById('status').innerText = 'Отправка...';
+            const res = await fetch('/book', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    phone: document.getElementById('phone').value,
+                    date_time: document.getElementById('date_time').value,
+                    master: document.getElementById('master').value,
+                    service: document.getElementById('service').value
+                })
+            });
+            if (res.ok) {
+                document.getElementById('status').innerText = '✅ Запись оформлена!';
+            } else {
+                document.getElementById('status').innerText = '❌ Ошибка отправки';
+            }
+        }
+    </script>
+</body>
+</html>
