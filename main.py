@@ -11,7 +11,9 @@ scheduler.start()
 
 ID_INSTANCE = "710722864927"
 API_TOKEN = "18e5ec65880d4dbc8846f60ba27fccd9ed2100e391994841ba"
-URL = f"https://greenapi.com{ID_INSTANCE}/sendMessage/{API_TOKEN}"
+HOST = "7107" + ".api." + "greenapi.com"
+URL = f"https://{HOST}/waInstance{ID_INSTANCE}/sendMessage/{API_TOKEN}"
+
 
 
 class Booking(BaseModel):
